@@ -3,8 +3,6 @@ import ExperiencePreviewsSection from 'components/experiences/ExperiencePreviews
 import IndexHeader from 'components/home/IndexHeader'
 import Container from 'components/layout/Container'
 import Layout from 'components/layout/Layout'
-import VideoPreviewSection from 'components/videos/VideoPreviewSection'
-import { Video } from 'lib/models/video'
 import type { Settings } from 'lib/sanity.queries'
 import { Certification } from 'schemas/certification'
 import { Experience } from 'schemas/experience'
@@ -21,19 +19,11 @@ export interface IndexPageProps {
   projects: Project[]
   experiences: Experience[]
   certifications: Certification[]
-  videos: Video[]
 }
 
 export default function IndexPage(props: IndexPageProps) {
-  const {
-    preview,
-    loading,
-    settings,
-    projects,
-    experiences,
-    certifications,
-    videos,
-  } = props
+  const { preview, loading, settings, projects, experiences, certifications } =
+    props
 
   return (
     <>
@@ -59,10 +49,6 @@ export default function IndexPage(props: IndexPageProps) {
                   projects={projects}
                   settings={settings}
                 />
-              )}
-
-              {videos?.length > 0 && (
-                <VideoPreviewSection videos={videos} settings={settings} />
               )}
             </div>
 
